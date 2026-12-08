@@ -31,6 +31,16 @@ def create_access_token(subject: str) -> str:
     )
 
 
+def create_admin_token(subject: str) -> str:
+    settings = get_settings()
+    expires = datetime.now(timezone.utc) + timedelta(minutes=settings.admin_token_expire_minutes)
+    return jwt.encode(
+        {"sub": subject, "type": "admin", "role": "superadmin", "exp": expires},
+        settings.secret_key,
+        algorithm=ALGORITHM,
+    )
+
+
 def create_refresh_token() -> tuple[str, str, datetime]:
     """Return raw token, sha256 hash, and expiry."""
     settings = get_settings()

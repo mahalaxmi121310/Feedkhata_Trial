@@ -14,6 +14,9 @@ class Settings(BaseSettings):
     database_url: str
     cors_origins: str = ""
     log_level: str = "INFO"
+    admin_email: str = "admin@feedkhata.com"
+    admin_password: str = ""
+    admin_token_expire_minutes: int = 480
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 

@@ -26,3 +26,16 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(
     if not user or not user.is_active:
         raise AppError(UNAUTHORIZED, "Inactive or missing user", status_code=401)
     return user
+
+
+def require_superadmin(token: str = Depends(oauth2_scheme)) -> str:
+    try:
+        payload = jwt.decode(token, get_settings().secret_key, algorithms=[ALGORITHM])
+        if payload.get("type") != "admin" or payload.get("role") != "superadmin":
+            raise AppError(UNAUTHORIZED, "Admin credentials required", status_code=401)
+        subject = payload.get("sub")
+        if not subject:
+            raise AppError(UNAUTHORIZED, "Invalid admin token", status_code=401)
+        return str(subject)
+    except JWTError as exc:
+        raise AppError(UNAUTHORIZED, "Invalid admin credentials", status_code=401) from exc
