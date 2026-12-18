@@ -1,0 +1,15 @@
+.venv/
+backend/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.env
+!.env.example
+alembic/versions/*.pyc
+.DS_Store
+.idea/
+.pgdata/
+pg.log
+*.log
+backend/.pytest_cache/
